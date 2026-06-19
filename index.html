@@ -1,0 +1,818 @@
+ <!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KAAY FOOTBALL - Réservation de Terrains</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#f5f5f5;
+}
+
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+background:#0b8f3c;
+padding:15px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+box-shadow:0 2px 10px rgba(0,0,0,0.2);
+}
+
+.logo{
+color:white;
+font-size:30px;
+font-weight:bold;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-weight:bold;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#d4ffd4;
+}
+
+.hero{
+height:100vh;
+background:
+linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),
+url("https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1600&q=80");
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+padding:20px;
+}
+
+.hero-content h1{
+font-size:65px;
+margin-bottom:20px;
+}
+
+.hero-content p{
+font-size:24px;
+margin-bottom:30px;
+line-height:1.6;
+}
+
+.btn{
+display:inline-block;
+padding:15px 35px;
+background:#0b8f3c;
+color:white;
+text-decoration:none;
+border-radius:10px;
+font-size:20px;
+font-weight:bold;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#06682b;
+transform:translateY(-3px);
+}
+
+.section{
+padding:90px 8%;
+}
+
+.title{
+text-align:center;
+font-size:40px;
+color:#0b8f3c;
+margin-bottom:50px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+}
+
+.card{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:100%;
+height:230px;
+object-fit:cover;
+}
+
+.card-content{
+padding:20px;
+}
+
+.card-content h3{
+color:#0b8f3c;
+margin-bottom:15px;
+}
+
+.price{
+font-size:30px;
+font-weight:bold;
+color:#0b8f3c;
+margin-top:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+⚽ KAAY FOOTBALL
+</div>
+
+<nav>
+<a href="#accueil">Accueil</a>
+<a href="#terrains">Terrains</a>
+<a href="#reservation">Réservation</a>
+<a href="#contact">Contact</a>
+</nav>
+
+</header>
+
+<section class="hero" id="accueil">
+
+<div class="hero-content">
+
+<h1>KAAY FOOTBALL</h1>
+
+<p>
+Réservez votre terrain de football en ligne,
+payez avec Wave et recevez votre preuve de réservation
+avant votre arrivée.
+</p>
+
+<a href="#reservation" class="btn">
+Réserver Maintenant
+</a>
+
+</div>
+
+</section>
+
+<section class="section" id="terrains">
+
+<h2 class="title">
+⚽ Nos Terrains
+</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1556056504-5c7696c4c28d?auto=format&fit=crop&w=1200&q=80">
+
+<div class="card-content">
+
+<h3>Stade Standard</h3>
+
+<p>
+Terrain idéal pour les matchs amicaux et entraînements.
+</p>
+
+<div class="price">
+10 000 FCFA / heure
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1518604666860-9ed391f76460?auto=format&fit=crop&w=1200&q=80">
+
+<div class="card-content">
+
+<h3>Stade Premium</h3>
+
+<p>
+Pelouse améliorée, éclairage moderne et confort supérieur.
+</p>
+
+<div class="price">
+20 000 FCFA / heure
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=80">
+
+<div class="card-content">
+
+<h3>Stade VIP</h3>
+
+<p>
+Expérience haut de gamme avec services et espace VIP.
+</p>
+
+<div class="price">
+40 000 FCFA / heure
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section class="section" id="reservation">
+
+<h2 class="title">
+📅 Réserver un Terrain
+</h2>
+
+<form id="reservationForm" style="
+max-width:800px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+">
+
+<input
+type="text"
+id="nom"
+placeholder="Nom complet"
+required
+style="width:100%;padding:15px;margin:10px 0;border:1px solid #ddd;border-radius:8px;"
+>
+
+<input
+type="tel"
+id="telephone"
+placeholder="Numéro de téléphone"
+required
+style="width:100%;padding:15px;margin:10px 0;border:1px solid #ddd;border-radius:8px;"
+>
+
+<select
+id="stade"
+required
+style="width:100%;padding:15px;margin:10px 0;border:1px solid #ddd;border-radius:8px;"
+>
+
+<option value="">
+Choisir un terrain
+</option>
+
+<option value="10000">
+Stade Standard - 10 000 FCFA
+</option>
+
+<option value="20000">
+Stade Premium - 20 000 FCFA
+</option>
+
+<option value="40000">
+Stade VIP - 40 000 FCFA
+</option>
+
+</select>
+
+<input
+type="date"
+id="date"
+required
+style="width:100%;padding:15px;margin:10px 0;border:1px solid #ddd;border-radius:8px;"
+>
+
+<input
+type="time"
+id="heure"
+required
+style="width:100%;padding:15px;margin:10px 0;border:1px solid #ddd;border-radius:8px;"
+>
+
+<button
+type="submit"
+style="
+width:100%;
+padding:15px;
+background:#0b8f3c;
+color:white;
+border:none;
+border-radius:10px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+margin-top:15px;
+">
+
+✅ Valider la Réservation
+
+</button>
+
+<div style="text-align:center;margin-top:20px;">
+
+<a
+href="https://pay.wave.com/m/M_sn_uA-g9Zyiai2a/c/sn/"
+target="_blank"
+style="
+display:inline-block;
+padding:15px 25px;
+background:#0066ff;
+color:white;
+text-decoration:none;
+border-radius:10px;
+margin:10px;
+font-weight:bold;
+">
+
+💳 Payer avec Wave
+
+</a>
+
+<a
+href="#"
+id="whatsappBtn"
+style="
+display:inline-block;
+padding:15px 25px;
+background:#25D366;
+color:white;
+text-decoration:none;
+border-radius:10px;
+margin:10px;
+font-weight:bold;
+">
+
+📱 Envoyer sur WhatsApp
+
+</a>
+
+</div>
+
+</form>
+
+<div
+id="ticket"
+style="
+display:none;
+max-width:800px;
+margin:30px auto;
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+">
+
+<h2 style="color:#0b8f3c;">
+🎫 Ticket de Réservation
+</h2>
+
+<hr><br>
+
+<p id="ticketNumero"></p>
+<p id="ticketNom"></p>
+<p id="ticketTel"></p>
+<p id="ticketStade"></p>
+<p id="ticketDate"></p>
+<p id="ticketHeure"></p>
+<p id="ticketPrix"></p>
+
+<br>
+
+<p style="color:green;font-weight:bold;">
+✅ Réservation enregistrée avec succès
+</p>
+
+</div>
+
+</section>
+
+<script>
+
+document.getElementById("reservationForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let numero="KF-"+Math.floor(Math.random()*100000);
+
+let nom=document.getElementById("nom").value;
+
+let tel=document.getElementById("telephone").value;
+
+let stade=document.getElementById("stade");
+
+let stadeTexte=
+stade.options[stade.selectedIndex].text;
+
+let prix=stade.value;
+
+let date=document.getElementById("date").value;
+
+let heure=document.getElementById("heure").value;
+
+document.getElementById("ticket").style.display="block";
+
+document.getElementById("ticketNumero").innerHTML=
+"<strong>Numéro :</strong> "+numero;
+
+document.getElementById("ticketNom").innerHTML=
+"<strong>Nom :</strong> "+nom;
+
+document.getElementById("ticketTel").innerHTML=
+"<strong>Téléphone :</strong> "+tel;
+
+document.getElementById("ticketStade").innerHTML=
+"<strong>Terrain :</strong> "+stadeTexte;
+
+document.getElementById("ticketDate").innerHTML=
+"<strong>Date :</strong> "+date;
+
+document.getElementById("ticketHeure").innerHTML=
+"<strong>Heure :</strong> "+heure;
+
+document.getElementById("ticketPrix").innerHTML=
+"<strong>Montant :</strong> "+prix+" FCFA";
+
+});
+
+document.getElementById("whatsappBtn")
+.addEventListener("click",function(){
+
+let nom=document.getElementById("nom").value;
+let tel=document.getElementById("telephone").value;
+
+let stade=document.getElementById("stade");
+
+let stadeTexte=
+stade.options[stade.selectedIndex].text;
+
+let date=document.getElementById("date").value;
+
+let heure=document.getElementById("heure").value;
+
+let message=
+"⚽ NOUVELLE RÉSERVATION KAAY FOOTBALL%0A%0A"+
+"Nom : "+nom+"%0A"+
+"Téléphone : "+tel+"%0A"+
+"Terrain : "+stadeTexte+"%0A"+
+"Date : "+date+"%0A"+
+"Heure : "+heure;
+
+window.open(
+"https://wa.me/221789228027?text="+message,
+"_blank"
+);
+
+});
+
+</script></body>
+<!-- GALERIE PHOTO -->
+
+<section class="section">
+
+<h2 class="title">
+📸 Galerie KAAY FOOTBALL
+</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<img src="https://images.pexels.com/photos/114296/pexels-photo-114296.jpeg?auto=compress&cs=tinysrgb&w=1200">
+
+<div class="card-content">
+<h3>Terrain Standard</h3>
+<p>
+Terrain idéal pour les matchs entre amis.
+</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.pexels.com/photos/274506/pexels-photo-274506.jpeg?auto=compress&cs=tinysrgb&w=1200">
+
+<div class="card-content">
+<h3>Terrain Premium</h3>
+<p>
+Pelouse moderne avec éclairage professionnel.
+</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.pexels.com/photos/46798/the-ball-stadion-football-the-pitch-46798.jpeg?auto=compress&cs=tinysrgb&w=1200">
+
+<div class="card-content">
+<h3>Terrain VIP</h3>
+<p>
+Expérience haut de gamme pour vos grandes rencontres.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- STATISTIQUES -->
+
+<section class="section" style="background:#0b8f3c;color:white;">
+
+<h2 class="title" style="color:white;">
+📊 Nos Statistiques
+</h2>
+
+<div class="cards">
+
+<div class="card">
+<div class="card-content" style="text-align:center;">
+<h1 style="color:#0b8f3c;">1250+</h1>
+<p>Réservations Effectuées</p>
+</div>
+</div>
+
+<div class="card">
+<div class="card-content" style="text-align:center;">
+<h1 style="color:#0b8f3c;">3</h1>
+<p>Terrains Disponibles</p>
+</div>
+</div>
+
+<div class="card">
+<div class="card-content" style="text-align:center;">
+<h1 style="color:#0b8f3c;">980+</h1>
+<p>Clients Satisfaits</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- AVIS CLIENTS -->
+
+<section class="section">
+
+<h2 class="title">
+⭐ Avis des Clients
+</h2>
+
+<div class="cards">
+
+<div class="card">
+<div class="card-content">
+
+<h3>⭐⭐⭐⭐⭐</h3>
+
+<p>
+Très bon terrain et réservation rapide.
+</p>
+
+<br>
+
+<strong>Mamadou Ndiaye</strong>
+
+</div>
+</div>
+
+<div class="card">
+<div class="card-content">
+
+<h3>⭐⭐⭐⭐⭐</h3>
+
+<p>
+Paiement Wave facile et service professionnel.
+</p>
+
+<br>
+
+<strong>Cheikh Fall</strong>
+
+</div>
+</div>
+
+<div class="card">
+<div class="card-content">
+
+<h3>⭐⭐⭐⭐⭐</h3>
+
+<p>
+Je recommande KAAY FOOTBALL à tous les joueurs.
+</p>
+
+<br>
+
+<strong>Abdou Diop</strong>
+
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- FAQ -->
+
+<section class="section">
+
+<h2 class="title">
+❓ Questions Fréquentes
+</h2>
+
+<div class="card">
+<div class="card-content">
+
+<h3>Comment réserver ?</h3>
+
+<p>
+Remplissez le formulaire puis envoyez votre demande via WhatsApp.
+</p>
+
+</div>
+</div>
+
+<br>
+
+<div class="card">
+<div class="card-content">
+
+<h3>Comment payer ?</h3>
+
+<p>
+Cliquez sur le bouton Wave et effectuez votre paiement.
+</p>
+
+</div>
+</div>
+
+<br>
+
+<div class="card">
+<div class="card-content">
+
+<h3>Comment recevoir ma preuve ?</h3>
+
+<p>
+Le ticket apparaît automatiquement après validation.
+</p>
+
+</div>
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="section" id="contact">
+
+<h2 class="title">
+📞 Contact
+</h2>
+
+<div style="
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+max-width:700px;
+margin:auto;
+text-align:center;
+">
+
+<h3>⚽ KAAY FOOTBALL</h3>
+
+<br>
+
+<p>📱 Téléphone : 789228027</p>
+
+<br>
+
+<p>💬 WhatsApp : 789228027</p>
+
+<br>
+
+<p>📍 Réservation de terrains de football</p>
+
+</div>
+
+</section>
+
+<!-- BOUTON RETOUR EN HAUT -->
+
+<button id="topBtn">⬆</button>
+
+<style>
+
+#topBtn{
+position:fixed;
+bottom:20px;
+right:20px;
+width:55px;
+height:55px;
+border:none;
+border-radius:50%;
+background:#0b8f3c;
+color:white;
+font-size:22px;
+cursor:pointer;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+#topBtn:hover{
+background:#06682b;
+}
+
+.card img{
+width:100%;
+height:250px;
+object-fit:cover;
+transition:0.4s;
+}
+
+.card:hover img{
+transform:scale(1.05);
+}
+
+</style>
+
+<script>
+
+document.getElementById("topBtn")
+.addEventListener("click",function(){
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+});
+
+</script>
+
+<footer style="
+background:#0b8f3c;
+color:white;
+text-align:center;
+padding:30px;
+margin-top:50px;
+">
+
+<h3>⚽ KAAY FOOTBALL</h3>
+
+<br>
+
+<p>
+Réservez votre terrain en ligne facilement et rapidement.
+</p>
+
+<br>
+
+<p>
+© 2026 KAAY FOOTBALL - Tous droits réservés.
+</p>
+
+</footer>
